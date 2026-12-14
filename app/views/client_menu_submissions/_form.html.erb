@@ -27,6 +27,12 @@
         </div>
       <% end %>
 
+      <% if @menu.user.name.present? %>
+        <div class="client-menu__due-at">
+          Chef: <%= @menu.user.name %>
+        </div>
+      <% end %>
+
       <% if @menu.allergies.present? %>
         <div class="client-menu__allergies">
           Allergies: <%= @menu.allergies %>

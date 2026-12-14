@@ -62,12 +62,18 @@ h1 {
   font-weight: bold;
   font-size: 40px;
   margin-bottom: 10px;
+}
 
-  span {
-    font-size: 22px;
-    color: #7c7c7c;
-    font-weight: 300;
-  }
+.menu-title {
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+
+.menu-meta {
+  font-size: 16px;
+  font-weight: normal;
+  color: #666;
+  margin: 0 0 30px;
 }
 
 #email-body {

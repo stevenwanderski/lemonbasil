@@ -1,4 +1,11 @@
-<h1><%= @client_menu.client.full_name %> <span>Meal Prep Menu: <%= l(@client_menu.job_date, format: :date_only) %></span></h1>
+<h1 class="menu-title"><%= @client_menu.client.full_name %></h1>
+
+<p class="menu-meta">
+  Meal Prep Menu: <%= l(@client_menu.job_date, format: :date_only) %>
+  <% if @client_menu.user.name.present? %>
+    &nbsp;&middot;&nbsp; Chef: <%= @client_menu.user.name %>
+  <% end %>
+</p>
 
 <p>Hello <%= @client_menu.client.first_name %>! Here is your next menu:</p>
 

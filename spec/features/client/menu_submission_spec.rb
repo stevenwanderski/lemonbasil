@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 describe 'Client: Menu Submission', js: true do
-  let!(:user) { create(:user) }
+  let!(:user) { create(:user, name: 'Beth') }
   let!(:client) { create(:client, user: user, first_name: 'Frank', last_name: 'Zappa', email: 'frank@zappa.com') }
   let!(:menu) { create(:client_menu, user: user, client: client, job_date: '2021-03-02', due_at: '2021-02-28', show_pricing: show_pricing, staples_enabled: staples_enabled) }
   let!(:category1) { create(:client_menu_category, client_menu: menu, name: 'Breakfast') }
@@ -21,6 +21,7 @@ describe 'Client: Menu Submission', js: true do
     it 'shows the client info and menu items' do
       expect(page).to have_content('Frank Zappa')
       expect(page).to have_content('Prep date: 3/2/2021')
+      expect(page).to have_content('Chef: Beth')
       expect(page).to have_content('Submit by: 2/28/2021')
       expect(page).to have_content('Total Estimate: $0')
       expect(page).to have_content('Selected items: 0')

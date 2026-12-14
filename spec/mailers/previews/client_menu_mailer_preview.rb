@@ -6,7 +6,7 @@ class ClientMenuMailerPreview < ActionMailer::Preview
   end
 
   def send_to_client
-    client_menu = ClientMenu.find(15)
+    client_menu = ClientMenu.joins(:client).where.not(job_date: nil).last
 
     ClientMenuMailer.with(client_menu: client_menu).send_to_client
   end

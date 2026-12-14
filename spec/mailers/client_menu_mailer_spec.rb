@@ -111,4 +111,21 @@ describe ClientMenuMailer do
       end
     end
   end
+
+  describe '#send_to_client' do
+    let(:mail) { ClientMenuMailer.with(client_menu: menu).send_to_client }
+
+    it 'shows the sending user as chef' do
+      user.update!(name: 'Kat')
+      body = Capybara.string(mail.body.encoded)
+
+      expect(body).to have_content('Chef: Kat')
+    end
+
+    it 'leaves the chef out when the user has no name' do
+      body = Capybara.string(mail.body.encoded)
+
+      expect(body).to_not have_content('Chef:')
+    end
+  end
 end
